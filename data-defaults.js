@@ -17,6 +17,8 @@ window.HERO_DATA = (() => {
     chineseShowPicture: true, // true = Hanzi + Emoji; false = Hanzi-only
     chineseShowPinyinInQuiz: false,
     chineseCategory: 'all',
+    hindiCategory: 'all',
+    parentApproveBtn: false,
     unlockAllHeroes: false
   };
 
@@ -393,6 +395,40 @@ window.HERO_DATA = (() => {
           <line x1="90" y1="84" x2="90" y2="96" stroke="#0f172a" stroke-width="2"/>
           <line x1="100" y1="84" x2="100" y2="96" stroke="#0f172a" stroke-width="2"/>
         </svg>`
+    },
+    {
+      id: 'magneto',
+      name: 'Magneto-Bot',
+      imageFile: 'magneto.png',
+      taunt: 'My magnetic shield will stop you!',
+      defeatCry: 'MY MAGNETIC POWER IS BROKEN!',
+      svg: `
+        <svg viewBox="0 0 180 180" xmlns="http://www.w3.org/2000/svg" class="hero-svg">
+          <defs>
+            <linearGradient id="magRed" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#e11d48"/><stop offset="100%" stop-color="#881337"/>
+            </linearGradient>
+            <linearGradient id="magPurp" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#9333ea"/><stop offset="100%" stop-color="#581c87"/>
+            </linearGradient>
+          </defs>
+          <circle cx="90" cy="95" r="74" fill="rgba(225,29,72,0.22)"/>
+          <!-- Cape & Armor -->
+          <path d="M22 106 L158 106 L168 168 L12 168 Z" fill="url(#magPurp)" stroke="#0f172a" stroke-width="4"/>
+          <path d="M44 108 L136 108 L142 166 L38 166 Z" fill="url(#magRed)" stroke="#0f172a" stroke-width="3.5"/>
+          <path d="M64 114 L90 134 L116 114" fill="none" stroke="#facc15" stroke-width="5" stroke-linecap="round"/>
+          <!-- Iconic Magneto Helmet -->
+          <path d="M44 50 Q90 10 136 50 L138 102 L116 106 L112 72 L90 62 L68 72 L64 106 L42 102 Z" fill="url(#magRed)" stroke="#0f172a" stroke-width="4" stroke-linejoin="round"/>
+          <!-- Helmet Trim -->
+          <path d="M48 48 Q90 22 132 48" fill="none" stroke="url(#magPurp)" stroke-width="8" stroke-linecap="round"/>
+          <!-- Shadowed Face & Glowing White Eyes -->
+          <path d="M68 72 L90 62 L112 72 L112 102 Q90 112 68 102 Z" fill="#1e293b"/>
+          <polygon points="72,76 86,80 84,86 72,83" fill="#ffffff"/>
+          <polygon points="108,76 94,80 96,86 108,83" fill="#ffffff"/>
+          <!-- Magnetic Lightning Arcs -->
+          <path d="M18 64 L32 54 L26 72 L40 62" fill="none" stroke="#38bdf8" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M162 64 L148 54 L154 72 L140 62" fill="none" stroke="#38bdf8" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>`
     }
   ];
 
@@ -536,6 +572,84 @@ window.HERO_DATA = (() => {
     { id: 'chn_52', hanzi: '下', pinyin: 'xià', english: 'Down', category: 'Colors & Basics', emoji: '⬇️' }
   ];
 
+
+  /* -------------------- BEGINNER CONVERSATIONAL HINDI DECK (52 ITEMS) -------------------- */
+  const DEFAULT_HINDI_WORDS = [
+    // Magic Words & Greetings (10)
+    { id: 'hin_01', hinglish: 'Namaste', devanagari: 'नमस्ते', english: 'Hello', category: 'Magic Words', emoji: '🙏' },
+    { id: 'hin_02', hinglish: 'Dhanyavaad', devanagari: 'धन्यवाद', english: 'Thank you', category: 'Magic Words', emoji: '💐' },
+    { id: 'hin_03', hinglish: 'Maaf kijiye', devanagari: 'माफ़ कीजिए', english: 'Sorry', category: 'Magic Words', emoji: '😔' },
+    { id: 'hin_04', hinglish: 'Shubh prabhat', devanagari: 'सुप्रभात', english: 'Good morning', category: 'Magic Words', emoji: '🌅' },
+    { id: 'hin_05', hinglish: 'Alvida', devanagari: 'अलविदा', english: 'Goodbye', category: 'Magic Words', emoji: '👋' },
+    { id: 'hin_06', hinglish: 'Bahut achha', devanagari: 'बहुत अच्छा', english: 'Very good', category: 'Magic Words', emoji: '👍' },
+    { id: 'hin_07', hinglish: 'Haan', devanagari: 'हाँ', english: 'Yes', category: 'Magic Words', emoji: '✅' },
+    { id: 'hin_08', hinglish: 'Nahin', devanagari: 'नहीं', english: 'No', category: 'Magic Words', emoji: '❌' },
+    { id: 'hin_09', hinglish: 'Theek hai', devanagari: 'ठीक है', english: 'Okay', category: 'Magic Words', emoji: '👌' },
+    { id: 'hin_10', hinglish: 'Kripya', devanagari: 'कृपया', english: 'Please', category: 'Magic Words', emoji: '🤝' },
+
+    // Family & People (10)
+    { id: 'hin_11', hinglish: 'Papa', devanagari: 'पापा', english: 'Dad', category: 'Family', emoji: '👨' },
+    { id: 'hin_12', hinglish: 'Mummy', devanagari: 'मम्मी', english: 'Mom', category: 'Family', emoji: '👩' },
+    { id: 'hin_13', hinglish: 'Dada', devanagari: 'दादा', english: 'Grandpa (Dad side)', category: 'Family', emoji: '👴' },
+    { id: 'hin_14', hinglish: 'Dadi', devanagari: 'दादी', english: 'Grandma (Dad side)', category: 'Family', emoji: '👵' },
+    { id: 'hin_15', hinglish: 'Nana', devanagari: 'नाना', english: 'Grandpa (Mom side)', category: 'Family', emoji: '🧓' },
+    { id: 'hin_16', hinglish: 'Nani', devanagari: 'नानी', english: 'Grandma (Mom side)', category: 'Family', emoji: '👵' },
+    { id: 'hin_17', hinglish: 'Bhaiya', devanagari: 'भैया', english: 'Older brother', category: 'Family', emoji: '👦' },
+    { id: 'hin_18', hinglish: 'Didi', devanagari: 'दीदी', english: 'Older sister', category: 'Family', emoji: '👧' },
+    { id: 'hin_19', hinglish: 'Dost', devanagari: 'दोस्त', english: 'Friend', category: 'Family', emoji: '🧑‍🤝‍🧑' },
+    { id: 'hin_20', hinglish: 'Parivar', devanagari: 'परिवार', english: 'Family', category: 'Family', emoji: '👨‍👩‍👦' },
+
+    // Everyday Spoken Phrases (8)
+    { id: 'hin_21', hinglish: 'Mera naam Atharva hai', devanagari: 'मेरा नाम अथर्व है', english: 'My name is Atharva', category: 'Phrases', emoji: '🦸' },
+    { id: 'hin_22', hinglish: 'Mujhe paani chahiye', devanagari: 'मुझे पानी चाहिए', english: 'I want water', category: 'Phrases', emoji: '💧' },
+    { id: 'hin_23', hinglish: 'Mujhe bhook lagi hai', devanagari: 'मुझे भूख लगी है', english: 'I am hungry', category: 'Phrases', emoji: '🍽️' },
+    { id: 'hin_24', hinglish: 'Chalo khelein', devanagari: 'चलो खेलें', english: 'Let us play', category: 'Phrases', emoji: '🎮' },
+    { id: 'hin_25', hinglish: 'Main theek hoon', devanagari: 'मैं ठीक हूँ', english: 'I am fine', category: 'Phrases', emoji: '😊' },
+    { id: 'hin_26', hinglish: 'Yeh kya hai', devanagari: 'यह क्या है', english: 'What is this', category: 'Phrases', emoji: '❓' },
+    { id: 'hin_27', hinglish: 'Mujhe pasand hai', devanagari: 'मुझे पसंद है', english: 'I like it', category: 'Phrases', emoji: '❤️' },
+    { id: 'hin_28', hinglish: 'Paani piyo', devanagari: 'पानी पियो', english: 'Drink water', category: 'Phrases', emoji: '🥤' },
+
+    // Animals & Heroes (10)
+    { id: 'hin_29', hinglish: 'Sher', devanagari: 'शेर', english: 'Lion', category: 'Animals & Heroes', emoji: '🦁' },
+    { id: 'hin_30', hinglish: 'Haathi', devanagari: 'हाथी', english: 'Elephant', category: 'Animals & Heroes', emoji: '🐘' },
+    { id: 'hin_31', hinglish: 'Kutta', devanagari: 'कुत्ता', english: 'Dog', category: 'Animals & Heroes', emoji: '🐶' },
+    { id: 'hin_32', hinglish: 'Billi', devanagari: 'बिल्ली', english: 'Cat', category: 'Animals & Heroes', emoji: '🐱' },
+    { id: 'hin_33', hinglish: 'Bandar', devanagari: 'बंदर', english: 'Monkey', category: 'Animals & Heroes', emoji: '🐒' },
+    { id: 'hin_34', hinglish: 'Mor', devanagari: 'मोर', english: 'Peacock', category: 'Animals & Heroes', emoji: '🦚' },
+    { id: 'hin_35', hinglish: 'Machhli', devanagari: 'मछली', english: 'Fish', category: 'Animals & Heroes', emoji: '🐟' },
+    { id: 'hin_36', hinglish: 'Taakatvar', devanagari: 'ताक़तवर', english: 'Strong Hero', category: 'Animals & Heroes', emoji: '💪' },
+    { id: 'hin_37', hinglish: 'Raja', devanagari: 'राजा', english: 'King', category: 'Animals & Heroes', emoji: '👑' },
+    { id: 'hin_38', hinglish: 'Gaadi', devanagari: 'गाड़ी', english: 'Car', category: 'Animals & Heroes', emoji: '🚗' },
+
+    // Space, Nature, Food & Colors (14)
+    { id: 'hin_39', hinglish: 'Sooraj', devanagari: 'सूरज', english: 'Sun', category: 'Space & Nature', emoji: '☀️' },
+    { id: 'hin_40', hinglish: 'Chaand', devanagari: 'चाँद', english: 'Moon', category: 'Space & Nature', emoji: '🌙' },
+    { id: 'hin_41', hinglish: 'Taara', devanagari: 'तारा', english: 'Star', category: 'Space & Nature', emoji: '⭐' },
+    { id: 'hin_42', hinglish: 'Baarish', devanagari: 'बारिश', english: 'Rain', category: 'Space & Nature', emoji: '🌧️' },
+    { id: 'hin_43', hinglish: 'Paani', devanagari: 'पानी', english: 'Water', category: 'Food & Colors', emoji: '💧' },
+    { id: 'hin_44', hinglish: 'Doodh', devanagari: 'दूध', english: 'Milk', category: 'Food & Colors', emoji: '🥛' },
+    { id: 'hin_45', hinglish: 'Seb', devanagari: 'सेब', english: 'Apple', category: 'Food & Colors', emoji: '🍎' },
+    { id: 'hin_46', hinglish: 'Kela', devanagari: 'केला', english: 'Banana', category: 'Food & Colors', emoji: '🍌' },
+    { id: 'hin_47', hinglish: 'Roti', devanagari: 'रोटी', english: 'Bread', category: 'Food & Colors', emoji: '🫓' },
+    { id: 'hin_48', hinglish: 'Laal', devanagari: 'लाल', english: 'Red', category: 'Food & Colors', emoji: '🔴' },
+    { id: 'hin_49', hinglish: 'Neela', devanagari: 'नीला', english: 'Blue', category: 'Food & Colors', emoji: '🔵' },
+    { id: 'hin_50', hinglish: 'Peela', devanagari: 'पीला', english: 'Yellow', category: 'Food & Colors', emoji: '🟡' },
+    { id: 'hin_51', hinglish: 'Hara', devanagari: 'हरा', english: 'Green', category: 'Food & Colors', emoji: '🟢' },
+    { id: 'hin_52', hinglish: 'Aam', devanagari: 'आम', english: 'Mango', category: 'Food & Colors', emoji: '🥭' }
+  ];
+
+  /* -------------------- 8 MYSTERY BOSS FINISHERS -------------------- */
+  const MYSTERY_FINISHERS = [
+    { id: 'kick_combo',   icon: '🥋', name: 'Flying Kick Combo',    hint: 'Tap 5 times FAST to kick the villain away!' },
+    { id: 'power_punch',  icon: '🥊', name: 'Power Punch Meter',    hint: 'Tap PUNCH when the laser hits the GOLD ZONE!' },
+    { id: 'jet_blaster',  icon: '🎯', name: 'Sky Target Blaster',   hint: 'Tap the moving villain 3 times to blast them!' },
+    { id: 'dino_quake',   icon: '🦖', name: 'T-Rex Stomp Quake',    hint: 'HOLD the giant stomp button to 100%, then RELEASE!' },
+    { id: 'shield_bounce',icon: '🛡️', name: 'Plasma Shield Bounce', hint: 'Tap 3 incoming fireballs to bounce them back!' },
+    { id: 'claw_slash',   icon: '⚡', name: 'X-Claw Super Slash',   hint: 'SWIPE across the villain shield 3 times to slice it!' },
+    { id: 'cosmic_cores', icon: '🔥', name: 'Cosmic 4 Power Cores', hint: 'Tap all 4 glowing power cores to blast the villain!' },
+    { id: 'freeze_launch',icon: '🧊', name: 'Freeze & Space Launch',hint: 'Tap twice to FREEZE, then SWIPE UP to launch!' }
+  ];
+
   /* -------------------- PHASE 2 PREVIEW (HERO TRAINING GYM) -------------------- */
   const PHASE2_EXERCISES = [
     { name: 'T-Rex Stomps', duration: '30 sec', emoji: '🦖', desc: 'High-knee dinosaur stomps around the room!' },
@@ -659,6 +773,8 @@ window.HERO_DATA = (() => {
     VILLAINS,
     DEFAULT_ENGLISH_WORDS,
     DEFAULT_CHINESE_WORDS,
+    DEFAULT_HINDI_WORDS,
+    MYSTERY_FINISHERS,
     PHASE2_EXERCISES,
     generateMathQuestion
   };

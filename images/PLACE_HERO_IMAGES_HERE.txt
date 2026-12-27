@@ -1,22 +1,18 @@
 DROP-IN REAL CHARACTER IMAGES (ZERO CODE CHANGES NEEDED!)
 ==========================================================
-The app ships with rich custom comic-book vector art for every hero and villain.
-Whenever you want Atharva to see his exact favorite PNGs (transparent background
-PNGs look best!), simply upload files with these EXACT lowercase names into this
-/images/ folder in your GitHub repository:
+Upload transparent PNGs with these EXACT lowercase filenames into /images/
+in your GitHub repo to replace the built-in comic vector art automatically:
 
 HEROES:
-  optimus.png      -> Optimus Prime (Autobot Leader)
-  bumblebee.png    -> Bumblebee (Scout Bot)
-  trex.png         -> T-Rex (Dino Power)
-  wolverine.png    -> X-Claw / Wolverine (X-Men)
-  thing.png        -> Cosmic Rock / Fantastic Four Hero
+  optimus.png      -> Optimus Prime
+  bumblebee.png    -> Bumblebee
+  trex.png         -> T-Rex Titan
+  wolverine.png    -> X-Claw / Wolverine
+  thing.png        -> Cosmic Four / The Thing
   rocket.png       -> Space Rocket
 
-VILLAINS (BOSSES TO KICK!):
-  megatron.png     -> Megatron (Primary Boss)
-  decepticon.png   -> Decepticon Trooper
-  drdoom.png       -> Dr. Doom
-  magneto.png      -> Magneto
-
-Tip: Keep each PNG under 500KB so it loads instantaneously on iPad and iPhone!
+VILLAINS (BOSSES TO DEFEAT IN 8 MYSTERY FINISHERS!):
+  megatron.png     -> Megatron
+  decepticon.png   -> Star-Seeker
+  drdoom.png       -> Dr. Doom-Bot
+  magneto.png      -> Magneto-Bot

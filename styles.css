@@ -357,7 +357,7 @@ body::before {
 /* Portal 1: Brain Lab Grid */
 .mission-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(2, 1fr);
   gap: 16px;
   margin-bottom: 20px;
 }
@@ -1358,4 +1358,370 @@ body::before {
   .big-choice-card { min-height: 78px; flex-direction: row; gap: 14px; }
   .boss-fighter { width: 124px; height: 124px; }
   .num-btn { min-height: 60px; font-size: 28px; }
+}
+/* ==================== ITERATION 2 ADDITIONS ==================== */
+
+/* Hindi Hero Card */
+.mission-card.hindi {
+  background: linear-gradient(135deg, #f97316 0%, #c2410c 55%, #431407 100%);
+  border-color: #fdba74;
+}
+
+.hindi-hinglish {
+  font-size: clamp(36px, 6vw, 56px);
+  font-weight: 900;
+  color: #fde047;
+  line-height: 1.15;
+  margin: 4px 0;
+}
+
+.hindi-devanagari {
+  font-size: clamp(24px, 4vw, 36px);
+  font-weight: 800;
+  color: #e2e8f0;
+  margin-bottom: 10px;
+}
+
+/* Voice Mic Button & Pulsing Listening State */
+.mic-btn {
+  background: linear-gradient(180deg, #ec4899 0%, #be185d 100%);
+  border: 3px solid #fbcfe8;
+  color: #fff;
+  border-radius: 22px;
+  padding: 16px 28px;
+  font-size: 21px;
+  font-weight: 900;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  box-shadow: 0 6px 0 #831843, 0 0 18px rgba(236, 72, 153, 0.45);
+  transition: transform 0.12s;
+}
+.mic-btn:active { transform: scale(0.95); }
+
+.mic-btn.listening {
+  background: linear-gradient(180deg, #ef4444 0%, #b91c1c 100%);
+  border-color: #fef08a;
+  animation: micPulse 0.9s infinite;
+}
+
+@keyframes micPulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.75); transform: scale(1); }
+  50% { box-shadow: 0 0 0 18px rgba(239, 68, 68, 0); transform: scale(1.04); }
+}
+
+.heard-pill {
+  display: inline-block;
+  margin: 10px auto 4px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: rgba(15, 23, 42, 0.85);
+  border: 1.5px solid rgba(56, 189, 248, 0.45);
+  font-size: 15px;
+  font-weight: 800;
+  color: #bae6fd;
+  min-height: 32px;
+}
+
+.lang-toggle-row {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin: 6px 0 12px;
+  flex-wrap: wrap;
+}
+
+.mini-toggle-btn {
+  background: rgba(15, 23, 42, 0.85);
+  border: 1.5px solid rgba(148, 163, 184, 0.4);
+  color: #cbd5e1;
+  border-radius: 999px;
+  padding: 6px 13px;
+  font-size: 13px;
+  font-weight: 800;
+  cursor: pointer;
+}
+.mini-toggle-btn.active {
+  background: rgba(56, 189, 248, 0.25);
+  border-color: var(--energon);
+  color: #fff;
+}
+
+/* Anti-Cheat Proof Lock Box */
+.proof-lock-box {
+  margin-top: 16px;
+  padding: 14px;
+  border-radius: 20px;
+  background: rgba(10, 18, 44, 0.92);
+  border: 2px solid rgba(250, 204, 21, 0.55);
+}
+
+.proof-lock-title {
+  font-size: 15px;
+  font-weight: 900;
+  color: var(--gold);
+  margin-bottom: 10px;
+}
+
+.proof-lock-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+
+.proof-choice-btn {
+  background: linear-gradient(180deg, #1e3a8a, #172554);
+  border: 2.5px solid rgba(56, 189, 248, 0.5);
+  border-radius: 16px;
+  padding: 12px 8px;
+  color: #fff;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  font-weight: 900;
+  font-size: 15px;
+  transition: transform 0.12s;
+}
+.proof-choice-btn:active { transform: scale(0.94); }
+.proof-choice-btn .proof-emoji { font-size: 38px; line-height: 1.1; }
+.proof-choice-btn.correct-flash {
+  border-color: #4ade80;
+  background: linear-gradient(180deg, #16a34a, #14532d);
+}
+
+/* ==================== 8 MYSTERY BOSS FINISHERS ==================== */
+.finisher-badge {
+  background: rgba(250, 204, 21, 0.2);
+  border: 2px solid var(--gold);
+  color: var(--gold);
+  border-radius: 999px;
+  padding: 6px 18px;
+  font-size: 15px;
+  font-weight: 900;
+  letter-spacing: 1px;
+  margin-bottom: 8px;
+}
+
+.boss-title {
+  margin: 0 0 6px;
+  font-size: clamp(24px, 5vw, 40px);
+  color: #facc15;
+}
+
+.boss-subtitle {
+  margin: 0 0 14px;
+  font-size: 17px;
+  font-weight: 800;
+  color: #bae6fd;
+  max-width: 560px;
+}
+
+.finisher-stage {
+  width: 100%;
+  max-width: 680px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.boss-overlay.quake-shake {
+  animation: screenQuake 0.14s infinite;
+}
+
+@keyframes screenQuake {
+  0% { transform: translate(0, 0); }
+  25% { transform: translate(-6px, 4px); }
+  50% { transform: translate(6px, -4px); }
+  75% { transform: translate(-4px, -5px); }
+  100% { transform: translate(4px, 5px); }
+}
+
+/* Finisher 2: Power Punch Timing Meter */
+.punch-meter-wrap {
+  width: 100%;
+  max-width: 440px;
+  margin: 10px auto 16px;
+}
+
+.punch-meter-track {
+  position: relative;
+  height: 36px;
+  border-radius: 999px;
+  background: #1e293b;
+  border: 3px solid #64748b;
+  overflow: hidden;
+}
+
+.punch-gold-zone {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 36%;
+  width: 28%;
+  background: linear-gradient(90deg, #eab308, #facc15, #eab308);
+  box-shadow: 0 0 16px rgba(250, 204, 21, 0.85);
+}
+
+.punch-needle {
+  position: absolute;
+  top: -4px;
+  bottom: -4px;
+  width: 12px;
+  background: #fff;
+  border: 2px solid #0284c7;
+  border-radius: 6px;
+  box-shadow: 0 0 12px #38bdf8;
+  transform: translateX(-50%);
+}
+
+/* Finisher 3: Moving Sky Target Arena */
+.interactive-arena {
+  position: relative;
+  width: 100%;
+  max-width: 560px;
+  height: 250px;
+  border-radius: 24px;
+  background: radial-gradient(circle at center, rgba(30, 58, 138, 0.55), rgba(15, 23, 42, 0.92));
+  border: 3px solid rgba(56, 189, 248, 0.5);
+  overflow: hidden;
+  margin: 8px 0 14px;
+  touch-action: none;
+}
+
+.moving-target {
+  position: absolute;
+  width: 112px;
+  height: 112px;
+  cursor: pointer;
+  transform: translate(-50%, -50%);
+  transition: transform 0.1s;
+}
+.moving-target:active { transform: translate(-50%, -50%) scale(0.88); }
+
+/* Finisher 4: T-Rex Hold-to-Charge Bar */
+.charge-track {
+  width: 100%;
+  max-width: 420px;
+  height: 34px;
+  border-radius: 999px;
+  background: #1e293b;
+  border: 3px solid #22c55e;
+  overflow: hidden;
+  margin: 8px auto 16px;
+}
+
+.charge-fill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, #22c55e, #facc15, #ef4444);
+  transition: width 0.05s linear;
+}
+
+/* Finisher 5: Plasma Fireball Deflect */
+.fireball-orb {
+  position: absolute;
+  width: 78px;
+  height: 78px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #fef08a, #f97316 55%, #dc2626 100%);
+  border: 3px solid #fff;
+  box-shadow: 0 0 24px #f97316;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 32px;
+  cursor: pointer;
+  transform: translate(-50%, -50%);
+}
+.fireball-orb.deflected {
+  background: radial-gradient(circle at 35% 35%, #e0f2fe, #38bdf8 60%, #2563eb 100%);
+  box-shadow: 0 0 26px #38bdf8;
+}
+
+/* Finisher 6: X-Claw Slash Shield */
+.slash-zone {
+  position: relative;
+  width: 240px;
+  height: 240px;
+  border-radius: 50%;
+  border: 5px solid #a855f7;
+  background: radial-gradient(circle, rgba(168, 85, 247, 0.35), rgba(88, 28, 135, 0.6));
+  box-shadow: 0 0 30px rgba(168, 85, 247, 0.65);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  touch-action: none;
+  cursor: grab;
+  overflow: hidden;
+}
+
+.slash-mark {
+  position: absolute;
+  width: 260px;
+  height: 8px;
+  background: linear-gradient(90deg, transparent, #fff, #38bdf8, #fff, transparent);
+  box-shadow: 0 0 14px #38bdf8;
+  border-radius: 999px;
+  pointer-events: none;
+}
+
+/* Finisher 7: Cosmic 4 Power Cores */
+.core-orb {
+  position: absolute;
+  width: 84px;
+  height: 84px;
+  border-radius: 50%;
+  border: 3.5px solid #fef08a;
+  background: radial-gradient(circle at 35% 35%, #7dd3fc, #2563eb 70%);
+  box-shadow: 0 0 22px rgba(56, 189, 248, 0.85);
+  color: #fff;
+  font-size: 28px;
+  font-weight: 900;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: pulseGlow 1s infinite;
+}
+.core-orb.popped {
+  transform: scale(0);
+  opacity: 0;
+  transition: all 0.25s;
+}
+
+/* Finisher 8: Freeze & Space Launch */
+.ice-cage {
+  position: relative;
+  width: 196px;
+  height: 196px;
+  border-radius: 26px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s;
+  touch-action: none;
+}
+.ice-cage.frozen {
+  background: rgba(125, 211, 252, 0.42);
+  border: 5px solid #bae6fd;
+  box-shadow: 0 0 34px rgba(56, 189, 248, 0.9), inset 0 0 24px rgba(255, 255, 255, 0.65);
+}
+.ice-cage.launched {
+  animation: spaceLaunch 0.85s forwards ease-in;
+}
+
+@keyframes spaceLaunch {
+  0% { transform: translateY(0) scale(1) rotate(0deg); opacity: 1; }
+  100% { transform: translateY(-420px) scale(0.2) rotate(360deg); opacity: 0; }
+}
+
+@media (max-width: 520px) {
+  .proof-lock-grid { grid-template-columns: 1fr; }
+  .proof-choice-btn { flex-direction: row; gap: 12px; padding: 10px; }
+  .interactive-arena { height: 220px; }
 }

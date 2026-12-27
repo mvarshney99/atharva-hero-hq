@@ -1,7 +1,7 @@
 {
   "name": "Atharva's Hero HQ",
   "short_name": "Atharva HQ",
-  "description": "Hero-powered Maths, English & Chinese learning adventure for Atharva!",
+  "description": "Hero-powered Maths, English, Chinese & Hindi learning adventure for Atharva!",
   "start_url": "./index.html",
   "display": "standalone",
   "background_color": "#0b1430",

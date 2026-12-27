@@ -52,7 +52,7 @@
 
       <div class="section-heading">
         <h2>🧠 Zone 1: Brain Lab</h2>
-        <span class="section-badge">Charge 5 Cubes → Kick Megatron!</span>
+        <span class="section-badge">Charge 5 Cubes → Mystery Boss Finisher!</span>
       </div>
       <section class="mission-grid">
         <button class="mission-card maths" data-launch="maths">
@@ -66,9 +66,9 @@
 
         <button class="mission-card english" data-launch="english">
           <div>
-            <div class="mission-card-icon">📖🦸</div>
+            <div class="mission-card-icon">📖🎤</div>
             <h3 class="mission-card-title">English Hero</h3>
-            <p class="mission-card-sub">Phonics Sound-Out & Word Rescue</p>
+            <p class="mission-card-sub">Speak & Blast Phonics + Word Rescue</p>
           </div>
           <span class="mission-card-cta">▶ Start Mission</span>
         </button>
@@ -77,7 +77,16 @@
           <div>
             <div class="mission-card-icon">🐉🇨🇳</div>
             <h3 class="mission-card-title">Chinese Dragon</h3>
-            <p class="mission-card-sub">K2 Words, Pinyin & Audio</p>
+            <p class="mission-card-sub">K2 Hanzi • Speak Meaning & Listen Quiz</p>
+          </div>
+          <span class="mission-card-cta">▶ Start Mission</span>
+        </button>
+
+        <button class="mission-card hindi" data-launch="hindi">
+          <div>
+            <div class="mission-card-icon">🦁🇮🇳</div>
+            <h3 class="mission-card-title">Hindi Hero</h3>
+            <p class="mission-card-sub">Everyday Spoken Hindi • Listen & Speak</p>
           </div>
           <span class="mission-card-cta">▶ Start Mission</span>
         </button>
@@ -131,26 +140,15 @@
     </main>
   </div>
 
-  <!-- ==================== BOSS BATTLE FINALE OVERLAY ==================== -->
+  <!-- ==================== MYSTERY BOSS FINISHER OVERLAY ==================== -->
   <div id="bossOverlay" class="boss-overlay hidden">
-    <h1 style="margin:0 0 6px; font-size:clamp(26px,5vw,42px); color:#facc15;" id="bossTitle">⚡ ENERGON FULL! ⚡</h1>
-    <p style="margin:0 0 12px; font-size:18px; font-weight:800; color:#bae6fd;" id="bossSubtitle">Tap the button 3 times to kick Megatron!</p>
+    <div class="finisher-badge" id="finisherBadge">🎲 MYSTERY FINISHER!</div>
+    <h1 class="boss-title" id="bossTitle">⚡ ENERGON FULL! ⚡</h1>
+    <p class="boss-subtitle" id="bossSubtitle">Spinning Mystery Attack...</p>
 
-    <div class="boss-arena">
-      <div class="boss-fighter" id="bossHeroArt"></div>
-      <div style="font-size:38px; font-weight:900; color:#facc15;">VS</div>
-      <div class="boss-villain-wrap" id="bossVillainWrap">
-        <div class="comic-boom" id="comicBoom">POW!</div>
-        <div class="boss-fighter" id="bossVillainArt"></div>
-        <div class="boss-hp-track">
-          <div class="boss-hp-fill" id="bossHpFill" style="width:100%"></div>
-        </div>
-      </div>
-    </div>
+    <div id="finisherStage" class="finisher-stage"></div>
 
-    <button class="kick-mega-btn" id="kickMegaBtn">⚡ KICK MEGATRON! ⚡</button>
-
-    <div id="victoryActions" class="action-btn-row hidden" style="margin-top:20px;">
+    <div id="victoryActions" class="action-btn-row hidden" style="margin-top:18px;">
       <button class="hero-btn success" id="playAgainBtn">🔄 Play Another Mission</button>
       <button class="hero-btn primary" id="returnHqBtn">🏠 Back to Hero HQ</button>
     </div>

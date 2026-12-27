@@ -1,4 +1,4 @@
-const CACHE_NAME = 'atharva-hero-hq-v1';
+const CACHE_NAME = 'atharva-hero-hq-v2';
 const CORE_ASSETS = [
   './',
   './index.html',
@@ -30,7 +30,6 @@ self.addEventListener('activate', (event) => {
 
 self.addEventListener('fetch', (event) => {
   const url = new URL(event.request.url);
-  // Never cache Google Apps Script API calls
   if (url.hostname.includes('script.google.com') || url.hostname.includes('googleusercontent.com')) {
     return;
   }
