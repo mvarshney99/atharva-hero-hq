@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>Atharva's Hero HQ</title>
+
+  <!-- iOS Home Screen Full-Screen Web App Meta Tags -->
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Atharva HQ" />
+  <meta name="theme-color" content="#0b1430" />
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="app">
+    <!-- ==================== TOP COMMANDER HEADER ==================== -->
+    <header class="top-bar">
+      <div class="commander-badge">
+        <div class="avatar-ring" id="headerAvatar">
+          <span class="avatar-placeholder">A</span>
+        </div>
+        <div class="commander-text">
+          <div class="commander-rank">⚡ Hero Commander</div>
+          <div class="commander-name" id="headerChildName">Atharva</div>
+        </div>
+      </div>
+
+      <div class="stats-cluster">
+        <div class="stat-pill energon" title="Total Energon Cubes">
+          <span>🧊</span><span id="statEnergon">0</span>
+        </div>
+        <div class="stat-pill trophy" title="Villains Defeated">
+          <span>🏆</span><span id="statDefeats">0</span>
+        </div>
+        <button class="parent-lock-btn" id="parentLockBtn" aria-label="Hold to open Parent Zone" title="Hold 1.2s for Parent Zone">
+          <span class="hold-fill"></span>
+          <span>🔒</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- ==================== VIEW 1: HOME HQ ==================== -->
+    <main id="homeView">
+      <div class="section-heading">
+        <h2>🤖 Pick Your Hero Squad</h2>
+        <span class="section-badge" id="activeHeroLabel">Optimus Prime Ready</span>
+      </div>
+      <div class="hero-squad-strip" id="heroSquadStrip"></div>
+
+      <div class="section-heading">
+        <h2>🧠 Zone 1: Brain Lab</h2>
+        <span class="section-badge">Charge 5 Cubes → Kick Megatron!</span>
+      </div>
+      <section class="mission-grid">
+        <button class="mission-card maths" data-launch="maths">
+          <div>
+            <div class="mission-card-icon">🔢⚡</div>
+            <h3 class="mission-card-title">Maths Blaster</h3>
+            <p class="mission-card-sub" id="homeMathSub">Add & Subtract up to 50</p>
+          </div>
+          <span class="mission-card-cta">▶ Start Mission</span>
+        </button>
+
+        <button class="mission-card english" data-launch="english">
+          <div>
+            <div class="mission-card-icon">📖🦸</div>
+            <h3 class="mission-card-title">English Hero</h3>
+            <p class="mission-card-sub">Phonics Sound-Out & Word Rescue</p>
+          </div>
+          <span class="mission-card-cta">▶ Start Mission</span>
+        </button>
+
+        <button class="mission-card chinese" data-launch="chinese">
+          <div>
+            <div class="mission-card-icon">🐉🇨🇳</div>
+            <h3 class="mission-card-title">Chinese Dragon</h3>
+            <p class="mission-card-sub">K2 Words, Pinyin & Audio</p>
+          </div>
+          <span class="mission-card-cta">▶ Start Mission</span>
+        </button>
+      </section>
+
+      <!-- Scalable Section 2 Portal -->
+      <div class="section-heading">
+        <h2>🏃‍♂️ Zone 2: Hero Training Gym</h2>
+        <span class="section-badge phase2">Phase 2 Ready</span>
+      </div>
+      <div class="portal2-card" id="portal2Btn" role="button" tabindex="0">
+        <div class="portal2-left">
+          <div class="portal2-icon">🦖💪</div>
+          <div>
+            <div class="portal2-title">Hero Movement Missions (Coming Next!)</div>
+            <div class="portal2-desc">Tap to preview T-Rex Stomps, Optimus Squats & Rocket Jumps — wired into your Energon score!</div>
+          </div>
+        </div>
+        <div class="portal2-pills">
+          <span class="mini-pill">🦖 T-Rex Stomps</span>
+          <span class="mini-pill">🤖 Power Squats</span>
+          <span class="mini-pill">🚀 Rocket Jumps</span>
+        </div>
+      </div>
+    </main>
+
+    <!-- ==================== VIEW 2: ACTIVE MISSION SCREEN ==================== -->
+    <main id="missionView" class="mission-screen hidden">
+      <div class="battle-hud">
+        <button class="back-btn" id="missionBackBtn">⬅ HQ</button>
+
+        <div class="battle-strip">
+          <div class="hud-fighter" id="hudHeroSlot"></div>
+          <div class="energon-bar" id="energonBar">
+            <div class="energon-cube">🧊</div>
+            <div class="energon-cube">🧊</div>
+            <div class="energon-cube">🧊</div>
+            <div class="energon-cube">🧊</div>
+            <div class="energon-cube">🧊</div>
+          </div>
+          <div class="hud-fighter" id="hudVillainSlot"></div>
+        </div>
+
+        <div class="mode-switcher hidden" id="modeSwitcher"></div>
+      </div>
+
+      <section class="play-stage">
+        <div class="feedback-banner" id="feedbackBanner"></div>
+        <div id="stageContent"></div>
+      </section>
+    </main>
+  </div>
+
+  <!-- ==================== BOSS BATTLE FINALE OVERLAY ==================== -->
+  <div id="bossOverlay" class="boss-overlay hidden">
+    <h1 style="margin:0 0 6px; font-size:clamp(26px,5vw,42px); color:#facc15;" id="bossTitle">⚡ ENERGON FULL! ⚡</h1>
+    <p style="margin:0 0 12px; font-size:18px; font-weight:800; color:#bae6fd;" id="bossSubtitle">Tap the button 3 times to kick Megatron!</p>
+
+    <div class="boss-arena">
+      <div class="boss-fighter" id="bossHeroArt"></div>
+      <div style="font-size:38px; font-weight:900; color:#facc15;">VS</div>
+      <div class="boss-villain-wrap" id="bossVillainWrap">
+        <div class="comic-boom" id="comicBoom">POW!</div>
+        <div class="boss-fighter" id="bossVillainArt"></div>
+        <div class="boss-hp-track">
+          <div class="boss-hp-fill" id="bossHpFill" style="width:100%"></div>
+        </div>
+      </div>
+    </div>
+
+    <button class="kick-mega-btn" id="kickMegaBtn">⚡ KICK MEGATRON! ⚡</button>
+
+    <div id="victoryActions" class="action-btn-row hidden" style="margin-top:20px;">
+      <button class="hero-btn success" id="playAgainBtn">🔄 Play Another Mission</button>
+      <button class="hero-btn primary" id="returnHqBtn">🏠 Back to Hero HQ</button>
+    </div>
+  </div>
+
+  <!-- ==================== PIN ENTRY MODAL ==================== -->
+  <div id="pinModal" class="modal-backdrop hidden">
+    <div class="modal-card narrow">
+      <div class="modal-header">
+        <h3>🔒 Parent Zone PIN</h3>
+        <button class="modal-close" data-close="pinModal">✕</button>
+      </div>
+      <div class="modal-body" style="text-align:center;">
+        <p style="margin:0 0 8px; color:#94a3b8; font-weight:700;">Enter 4-digit Parent PIN (Default: 1234)</p>
+        <div class="pin-dots" id="pinDots">
+          <span class="pin-dot"></span>
+          <span class="pin-dot"></span>
+          <span class="pin-dot"></span>
+          <span class="pin-dot"></span>
+        </div>
+        <div id="pinError" style="color:#f87171; font-weight:800; min-height:22px; margin-bottom:10px;"></div>
+        <div class="numpad-grid" id="pinPad"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== PARENT ZONE MODAL ==================== -->
+  <div id="parentModal" class="modal-backdrop hidden">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3>🛡️ Parent Command Zone</h3>
+        <button class="modal-close" data-close="parentModal">✕</button>
+      </div>
+      <div class="parent-tabs" id="parentTabs">
+        <button class="ptab-btn active" data-ptab="profile">👤 Profile & Heroes</button>
+        <button class="ptab-btn" data-ptab="controls">🎛️ Learning Controls</button>
+        <button class="ptab-btn" data-ptab="words">➕ Custom Words</button>
+        <button class="ptab-btn" data-ptab="sync">📊 Scorecard & Sync</button>
+      </div>
+      <div class="modal-body" id="parentTabContent"></div>
+    </div>
+  </div>
+
+  <!-- ==================== PHASE 2 PREVIEW MODAL ==================== -->
+  <div id="phase2Modal" class="modal-backdrop hidden">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3>🦖 Hero Training Gym (Phase 2 Blueprint)</h3>
+        <button class="modal-close" data-close="phase2Modal">✕</button>
+      </div>
+      <div class="modal-body" id="phase2Body"></div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <script src="data-defaults.js"></script>
+  <script src="sync.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
